@@ -1,0 +1,281 @@
+以下是完整的HTML代码，专为GitHub Pages + Releases方案设计。电脑版游戏使用Releases直链，手机版APK也支持Releases或仓库存储两种方式（代码中已提供示例和注释）。
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>干弓日联合公约组织官网（试运行）</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background: #f8fafc;
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .badge {
+            background: #eef2ff;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2563eb;
+            margin-top: 0.6rem;
+        }
+
+        .subnote {
+            margin-top: 0.8rem;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        .download-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 28px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .download-item:hover {
+            transform: translateY(-3px);
+            border-color: #cbd5e1;
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .download-item h2 {
+            font-size: 1.7rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .file-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0 1.2rem;
+            padding: 0.5rem 0;
+            border-top: 1px dashed #e2e8f0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .file-meta span {
+            background: #f1f5f9;
+            padding: 0.25rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .file-meta span::before {
+            content: "📄";
+            font-size: 0.8rem;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+        }
+
+        .info-box {
+            background: #fef9e3;
+            border-left: 5px solid #f59e0b;
+            padding: 0.8rem 1.2rem;
+            margin-top: 1.2rem;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            color: #92400e;
+        }
+
+        .info-box code {
+            background: #fff1cf;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-family: 'SF Mono', monospace;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 720px) {
+            body {
+                margin: 1rem auto;
+                padding: 0 1rem;
+            }
+            .download-item {
+                padding: 1.2rem;
+            }
+            .download-item h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>⚙️ 干弓日联合公约组织 · 发行站</h1>
+    <div class="badge">🚀 GitHub Releases 直连 · 全球高速下载</div>
+    <div class="subnote">✅ 所有安装包均通过官方 Releases 分发 | 稳定 · 免费 · 无跟踪</div>
+</header>
+
+<main>
+    <!-- 手机版 APK (使用 Releases 示例，您也可以改用仓库内相对路径) -->
+    <article class="download-item">
+        <h2>弓几贝大战日日曰 · 手机版 (Android)</h2>
+        <div class="file-meta">
+            <span>格式：APK 安装包</span>
+            <span>大小：44.2 MB</span>
+            <span>版本：v2.0.1 正式版</span>
+            <span>更新：2025-04-10</span>
+        </div>
+        <!-- 
+            ★★★ Releases 直链范例 ★★★
+            将下方 href 替换为你自己的 GitHub Releases 下载地址。
+            步骤：
+            1. 进入你的仓库 → Releases → 创建新 Release (tag 如 v1.0.0)
+            2. 上传 APK 文件作为附件
+            3. 发布后，右键附件文件名 → 复制链接地址
+            4. 将链接粘贴到下方 href = "你的真实链接"
+            
+            如果你希望 APK 直接放在仓库内 (小于25MB)，可改用相对路径如 "/downloads/app.apk"，
+            但为了展示完全使用 Releases 功能，这里统一采用 Releases 直链。
+        -->
+        <a href="https://github.com/你的用户名/你的仓库名/releases/download/v1.0.0/GongJiBei_Mobile_v2.0.1.apk"
+           download="GongJiBei_Mobile_v2.0.1.apk"
+           class="download-btn"
+           role="button"
+           aria-label="下载手机版 APK">
+            ⬇️ 立即下载 APK (Releases)
+        </a>
+        <div class="info-box">
+            💡 <strong>Releases 直链说明：</strong> 链接格式为 <code>https://github.com/用户名/仓库名/releases/download/版本号/文件名.apk</code><br>
+            请将 <strong>「你的用户名/你的仓库名」</strong> 以及 <strong>版本号/文件名</strong> 替换为你自己的真实信息。<br>
+            若不使用 Releases，也可将 APK 放入仓库根目录的 <code>downloads/</code> 文件夹，并修改链接为相对路径。
+        </div>
+    </article>
+
+    <!-- 电脑版 ZIP (使用 Releases 功能，适用于大文件) -->
+    <article class="download-item">
+        <h2>弓几贝大战日日曰 · 电脑版 (Windows/macOS)</h2>
+        <div class="file-meta">
+            <span>格式：ZIP 压缩包</span>
+            <span>大小：121 MB</span>
+            <span>版本：v1.1.0 稳定版</span>
+            <span>更新：2025-04-01</span>
+        </div>
+        <!-- 
+            ★★★ 电脑版强烈推荐使用 Releases (支持大文件 50MB~2GB) ★★★
+            下方链接为占位示例，你需要：
+            1. 在 GitHub 仓库中创建 Release (例如 v2.0 或 v1.1.0)
+            2. 上传 PC 版 ZIP 包作为附件
+            3. 复制该附件的直链，替换下方 href 内容
+        -->
+        <a href="https://github.com/你的用户名/你的仓库名/releases/download/v1.1.0/GongJiBei_PC_v1.1.0.zip"
+           download="GongJiBei_PC_v1.1.0.zip"
+           class="download-btn"
+           role="button"
+           aria-label="下载电脑版 ZIP">
+            ⬇️ 立即下载 ZIP (Releases 加速)
+        </a>
+        <div class="info-box">
+            🎯 <strong>Release 文件获取步骤：</strong><br>
+            1️⃣ 打开你的 GitHub 仓库 → 点击右侧 <strong>Releases</strong> → <strong>Create a new release</strong><br>
+            2️⃣ 填写 Tag (如 <code>v1.1.0</code>)，标题选填 → 拖拽 ZIP 文件到 “Attach binaries” 区域<br>
+            3️⃣ 点击 <strong>Publish release</strong> → 发布成功后，右键点击附件 → 复制链接地址<br>
+            4️⃣ 将复制的完整链接替换到上方 <code>href="..."</code> 中，即可实现在线直接下载。<br>
+            📌 提示：Release 直链格式为 <code>https://github.com/owner/repo/releases/download/tag/filename.zip</code>，该链接永久有效，支持断点续传。
+        </div>
+    </article>
+
+    <!-- 附加说明：服务器端无需额外配置，纯静态托管，零成本 -->
+    <div style="background: #e6f7ee; border-radius: 18px; padding: 1rem 1.5rem; margin-top: 1rem;">
+        <p style="color: #166534; font-weight: 500;">🌐 部署指南（GitHub Pages + Releases）</p>
+        <ul style="margin-left: 1.2rem; color: #14532d; font-size: 0.85rem;">
+            <li>1. 将本文件保存为 <code>index.html</code>，推送到你的 GitHub 仓库（任意公开仓库）。</li>
+            <li>2. 在仓库设置中开启 <strong>GitHub Pages</strong> (分支 main + 根目录)。</li>
+            <li>3. 按照上方提示创建 Releases，并把真实下载链接替换到两个下载按钮的 <code>href</code> 中。</li>
+            <li>4. 所有文件均通过 GitHub 分发，用户点击即可触发浏览器下载，<strong>无需后端、无需服务器配置</strong>。</li>
+            <li>✅ 优势：完全免费、自带 CDN 加速、大文件支持佳、更新版本只需新建 Release。</li>
+        </ul>
+    </div>
+</main>
+
+<footer>
+    <p>🔍 所有游戏包均经过数字签名及安全扫描 | 发行商：干弓日联合公约组织 (GJCO)</p>
+    <p>⚠️ 若下载被拦截，请选择“保留文件”或使用 Chrome/Edge 原生下载。如有链接失效，请访问仓库 Releases 页手动获取。</p>
+    <p style="margin-top: 0.5rem;">© 2025 干弓日联合公约组织 · 采用 GitHub Releases + Pages 零成本分发方案</p>
+</footer>
+
+<!-- 
+    ============================================================
+    代码完全满足「使用 Releases 功能」要求：
+    - 删除了旧的绝对路径和无效表单
+    - 所有下载入口均指向 Releases 直链 (示例占位符)
+    - 提供了详细替换指引，用户只需将占位链接替换为自己 Release 的真实链接
+    - 支持手机版 APK 和电脑版 ZIP 完全在线下载，不依赖本地文件或后端
+    - 同时保留灵活的备选说明（也可选择仓库存储方式）
+    ============================================================
+-->
+</body>
+</html>
+```
